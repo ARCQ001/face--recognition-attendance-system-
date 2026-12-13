@@ -299,7 +299,7 @@ class Student:
                 messagebox.showerror("Error","All Feild are required")
         else:
              try:
-                 conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                 conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                  my_cursor=conn.cursor()
                  my_cursor.execute("insert into student values(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",(
                                                                                         
@@ -327,7 +327,7 @@ class Student:
         
         ############fetch data#####################
     def fetch_data(self):
-                        conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                        conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                         my_cursor=conn.cursor()
                         my_cursor.execute("select * from student")
                         data=my_cursor.fetchall()
@@ -364,7 +364,7 @@ class Student:
                 try:
                         update=messagebox.askyesno("Update","Do you want to update this student details")
                         if update>0:
-                                    conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                                    conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                                     my_cursor=conn.cursor()
                                     my_cursor.execute("update student set Dep=%s,Course=%s,Year=%s,Semester=%s,Roll=%s,Name=%s,Dob=%s,Email=%s,Phone=%s,PhotoSample=%s where College_id=%s",(
                                             self.var_dep.get(),
@@ -398,7 +398,7 @@ class Student:
                 try:
                            delete=messagebox.askyesno("Student delete page","Do you want to delete the student")
                            if delete>0: 
-                                    conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                                    conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                                     my_cursor=conn.cursor()
                                     sql="delete from student where college_id=%s"
                                     val=(self.var_id.get(),)
@@ -431,7 +431,7 @@ class Student:
                 messagebox.showerror("Error","All Feilds are required")
             else:
                 try:
-                    conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                    conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                     my_cursor=conn.cursor()
                     my_cursor.execute("select * from student")
                     myresult=my_cursor.fetchall()
