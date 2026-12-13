@@ -1,0 +1,6 @@
+# Python build files
+__pycache__/
+*.pyc
+
+# Local secrets
+.env
