@@ -70,7 +70,7 @@ class Face_Recognition:
                 id,predict=clf.predict(gray_image[y:y+h,x:x+w])
                 confidence=int((100*(1-predict/300)))
 
-                conn=mysql.connector.connect(host="localhost",username="root",password="302309",database="face_recogniser")
+                conn=mysql.connector.connect(host="localhost",username="root",password=os.environ.get("DB_PASSWORD", ""),database="face_recogniser")
                 my_cursor=conn.cursor()
 
                 my_cursor.execute("select Name from student where College_id="+str(id))
